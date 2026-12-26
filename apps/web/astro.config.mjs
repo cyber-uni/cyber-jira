@@ -4,7 +4,8 @@ import { defineConfig } from 'astro/config'
 
 export default defineConfig({
 	site: 'https://cyber-uni.github.io',
-	base: '/cyber-jira',
+	// A PR preview builds under its own base, passed in SITE_BASE. The main deploy sets none.
+	base: process.env.SITE_BASE ?? '/cyber-jira',
 	vite: { plugins: [tailwindcss()] },
 	integrations: [
 		starlight({
